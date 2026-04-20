@@ -1252,5 +1252,22 @@ window.addEventListener('DOMContentLoaded',function(){
   }
 });
 </script>
+
+<script>
+const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyDTpRul8hUZbuQc4OboUoNlNQa2dLeGc6swNERSstJKHd0DFVTVPwXVKAzUcm-xVY_/exec";
+
+let scriptURL = localStorage.getItem("scriptURL") || DEFAULT_SCRIPT_URL;
+
+if (!localStorage.getItem("scriptURL")) {
+  localStorage.setItem("scriptURL", DEFAULT_SCRIPT_URL);
+}
+
+// garante que tela de config nunca apareça
+document.addEventListener("DOMContentLoaded", function() {
+  const config = document.getElementById("config-screen");
+  if (config) config.style.display = "none";
+});
+</script>
+
 </body>
 </html>
