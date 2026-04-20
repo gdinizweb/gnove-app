@@ -197,7 +197,7 @@ textarea.mi{resize:vertical;min-height:70px;font-family:'Montserrat',sans-serif;
 .svc-item button{background:transparent;border:none;color:var(--red);cursor:pointer;font-size:14px;line-height:1;padding:0 3px;transition:opacity .12s;}
 .svc-item button:hover{opacity:.7;}
 /* CONFIG SCREEN */
-#config-screen{display:none;position:fixed;inset:0;z-index:9999;background:var(--bg);align-items:center;justify-content:center;}
+#config-screen{display:none!important;position:fixed;inset:0;z-index:9999;background:var(--bg);align-items:center;justify-content:center;}
 .loading-overlay{display:none;position:fixed;inset:0;background:rgba(10,12,15,.85);z-index:9998;align-items:center;justify-content:center;flex-direction:column;gap:16px;}
 .loading-overlay.show{display:flex;}
 .spinner{width:36px;height:36px;border:3px solid var(--b2);border-top-color:var(--g);border-radius:50%;animation:spin .8s linear infinite;}
@@ -1252,22 +1252,5 @@ window.addEventListener('DOMContentLoaded',function(){
   }
 });
 </script>
-
-<script>
-const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyDTpRul8hUZbuQc4OboUoNlNQa2dLeGc6swNERSstJKHd0DFVTVPwXVKAzUcm-xVY_/exec";
-
-let scriptURL = localStorage.getItem("scriptURL") || DEFAULT_SCRIPT_URL;
-
-if (!localStorage.getItem("scriptURL")) {
-  localStorage.setItem("scriptURL", DEFAULT_SCRIPT_URL);
-}
-
-// garante que tela de config nunca apareça
-document.addEventListener("DOMContentLoaded", function() {
-  const config = document.getElementById("config-screen");
-  if (config) config.style.display = "none";
-});
-</script>
-
 </body>
 </html>
